@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── String Pool ─────────────────────────────────────────────────────────────
+
+model StringPool {
+  string_id              String      @id @default(uuid())
+  // Human-readable, stable identifier used by data/strings.json for upserts.
+  string_key             String      @unique
+  standard_text          String
+  colloquial_variant     String?
+  language_code          String
+  current_approved_count Int         @default(0)
+  string_state           StringState @default(ready)
+  created_at             DateTime    @default(now())
+
+  voice_sessions VoiceSession[]
+
+  @@map("string_pool")
+}
+
+enum StringState {
+  ready
+  locked
+  saturated
+}
+
+// ─── Voice Sessions ───────────────────────────────────────────────────────────
+
+model VoiceSession {
+  session_id          String             @id
+  string_id           String
+  raw_audio_url       String?
+  self_score_passes   Boolean?
+  verification_status VerificationStatus @default(pending)
+  // {duration_ms, sample_rate, channels, bit_depth}
+  structural_metadata Json?
+  created_at          DateTime           @default(now())
+  updated_at          DateTime           @updatedAt
+
+  string_pool       StringPool           @relation(fields: [string_id], references: [string_id])
+  demographics      SessionDemographics?
+  received_reviews  PeerVerification[]   @relation("VerifiedSession")
+  submitted_reviews PeerVerification[]   @relation("ReviewerSession")
+
+  @@map("voice_sessions")
+}
+
+enum VerificationStatus {
+  pending
+  approved
+  rejected
+}
+
+// ─── Session Demographics ─────────────────────────────────────────────────────
+
+model SessionDemographics {
+  demographic_id       String   @id @default(uuid())
+  session_id           String   @unique
+  mother_tongue        String
+  native_state         String
+  native_district      String
+  age_bracket          String
+  user_reported_gender String
+  ml_inferred_gender   String?
+  ml_confidence_score  Float?
+  created_at           DateTime @default(now())
+
+  voice_session VoiceSession @relation(fields: [session_id], references: [session_id])
+
+  @@map("session_demographics")
+}
+
+// ─── Peer Verifications ───────────────────────────────────────────────────────
+
+model PeerVerification {
+  verification_id     String   @id @default(uuid())
+  target_session_id   String
+  reviewer_session_id String
+  text_matches_audio  Boolean
+  audio_is_clear      Boolean
+  created_at          DateTime @default(now())
+
+  target_session   VoiceSession @relation("VerifiedSession", fields: [target_session_id], references: [session_id])
+  reviewer_session VoiceSession @relation("ReviewerSession", fields: [reviewer_session_id], references: [session_id])
+
+  @@map("peer_verifications")
+}

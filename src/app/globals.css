@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #030712; /* gray-950 */
+}
+
+/* Tighter audio player in dark context */
+audio {
+  color-scheme: dark;
+}

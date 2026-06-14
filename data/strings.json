@@ -1,0 +1,25 @@
+[
+  { "key": "hi-weather-01", "language_code": "hi-IN", "standard_text": "आज मौसम बहुत अच्छा है।" },
+  { "key": "hi-intro-01", "language_code": "hi-IN", "standard_text": "मेरा नाम रामेश है और मैं दिल्ली से हूँ।" },
+  { "key": "hi-request-01", "language_code": "hi-IN", "standard_text": "कृपया धीरे बोलें, मैं समझ नहीं पा रहा।" },
+  { "key": "hi-market-01", "language_code": "hi-IN", "standard_text": "बाज़ार में ताज़ी सब्ज़ियाँ मिल रही हैं।" },
+  { "key": "hi-environment-01", "language_code": "hi-IN", "standard_text": "हमें पर्यावरण की रक्षा करनी चाहिए।" },
+
+  { "key": "kn-intro-01", "language_code": "kn-IN", "standard_text": "ನಾನು ಬೆಂಗಳೂರಿನಲ್ಲಿ ವಾಸಿಸುತ್ತೇನೆ." },
+  { "key": "kn-weather-01", "language_code": "kn-IN", "standard_text": "ಇಂದು ಮಳೆ ಬರಬಹುದು ಎಂದು ತೋರುತ್ತದೆ." },
+
+  { "key": "ta-intro-01", "language_code": "ta-IN", "standard_text": "என் பெயர் முருகன், நான் சென்னையில் இருக்கிறேன்." },
+  { "key": "ta-weather-01", "language_code": "ta-IN", "standard_text": "இன்று வானிலை மிகவும் நன்றாக இருக்கிறது." },
+
+  { "key": "te-intro-01", "language_code": "te-IN", "standard_text": "నా పేరు రాజు, నేను హైదరాబాద్ లో నివసిస్తున్నాను." },
+
+  { "key": "bn-intro-01", "language_code": "bn-IN", "standard_text": "আমি কলকাতায় থাকি এবং বাংলা আমার মাতৃভাষা।" },
+
+  { "key": "mr-intro-01", "language_code": "mr-IN", "standard_text": "माझे नाव सुनील आहे आणि मी पुण्यात राहतो." },
+
+  { "key": "gu-intro-01", "language_code": "gu-IN", "standard_text": "હું અમદાવાદમાં રહું છું અને ગુજરાતી મારી માતૃભાષા છે." },
+
+  { "key": "ml-intro-01", "language_code": "ml-IN", "standard_text": "ഞാൻ തിരുവനന്തപുരത്ത് താമസിക്കുന്നു." },
+
+  { "key": "pa-intro-01", "language_code": "pa-IN", "standard_text": "ਮੇਰਾ ਨਾਮ ਗੁਰਪ੍ਰੀਤ ਹੈ ਅਤੇ ਮੈਂ ਅੰਮ੍ਰਿਤਸਰ ਤੋਂ ਹਾਂ।" }
+]
